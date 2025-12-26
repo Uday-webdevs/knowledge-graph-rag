@@ -1,0 +1,61 @@
+# Rocket Science Documentation
+
+## Overview
+Rocket science is the field of study focused on how rockets are built, launched, and controlled to travel beyond Earth. It explains how rockets overcome gravity, move through the atmosphere, and operate in outer space. Rocket science supports space exploration, satellite communication, weather monitoring, and scientific discovery.
+
+Unlike vehicles that rely on air for movement, rockets generate their own force, allowing them to function in the vacuum of space. This makes them essential for missions beyond Earth.
+
+## Core Concepts
+
+### Rockets
+A rocket is a vehicle that moves by expelling gases at high speed in one direction, which pushes the rocket in the opposite direction. This principle allows rockets to lift off vertically and travel long distances.
+
+Rockets can operate in space because they do not depend on air to produce movement.
+
+### Thrust
+Thrust is the force that pushes a rocket upward and forward. It is created when fuel burns and hot gases are expelled through the rocket’s engine. Greater thrust allows the rocket to lift heavier objects and travel farther.
+
+### Gravity
+Gravity is the force that pulls objects toward Earth. One of the main challenges in rocket science is producing enough thrust to overcome gravity during launch.
+
+### Space
+Space is the region beyond Earth’s atmosphere where air is absent and gravity is weaker. Rockets are the only vehicles capable of carrying objects and humans into space.
+
+## Rocket Components
+
+### Engine
+The rocket engine burns fuel to create thrust. It controls the speed and direction of the rocket during launch and flight.
+
+### Fuel System
+The fuel system stores the propellants needed for the rocket engine. Different missions require different types and amounts of fuel.
+
+### Launch Vehicle
+The launch vehicle is the full rocket assembly that carries the payload into space. It may consist of multiple stages that separate as fuel is used.
+
+### Payload
+The payload is the object carried by the rocket. This may include satellites, scientific equipment, communication devices, or space capsules carrying astronauts.
+
+## Rocket Launch Process
+
+### Pre-Launch
+Before launch, engineers inspect the rocket, load fuel, and check all systems. Weather conditions are also carefully monitored.
+
+### Lift-Off
+The engines ignite, producing thrust strong enough to lift the rocket off the launch pad and overcome Earth’s gravity.
+
+### Ascent
+As the rocket climbs, it passes through Earth’s atmosphere. Some parts of the rocket may detach to reduce weight and improve efficiency.
+
+### Payload Deployment
+Once the rocket reaches its target altitude or orbit, the payload is released to begin its mission.
+
+## Applications of Rocket Science
+Rocket science enables many everyday technologies, including GPS navigation, satellite television, internet communication, and weather forecasting. It also allows scientists to study planets, stars, and distant galaxies.
+
+Human spaceflight missions rely on rocket science to transport astronauts safely to space and return them to Earth.
+
+## Challenges and Limitations
+Rocket missions are costly and complex. Small errors can lead to mission failure. Rockets are also affected by weather, mechanical reliability, and safety concerns. Because of these challenges, rocket launches require careful planning and testing.
+
+## Future of Rocket Science
+Advances in reusable rockets and improved materials aim to reduce costs and make space travel more accessible. Future developments may support space tourism, long-term space stations, and exploration of other planets.

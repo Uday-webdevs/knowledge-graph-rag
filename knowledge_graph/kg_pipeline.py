@@ -130,34 +130,42 @@ class KnowledgeGraphRAG:
 
         retrieval_time = time.time() - start_time
 
-        # Extract facts from search results
+        # Extract facts, entities, and relationships from search results
+        # search_results is a list of EntityEdge objects
         facts = []
+        entity_uuids = set()
+        relationship_facts = []
+
+        for edge in search_results:
+            # Extract fact from edge
+            if hasattr(edge, 'fact') and edge.fact:
+                facts.append(edge.fact)
+                relationship_facts.append(edge.fact)  # Store fact text for relationships
+            
+            # Collect source and target node UUIDs
+            if hasattr(edge, 'source_node_uuid') and edge.source_node_uuid:
+                entity_uuids.add(edge.source_node_uuid)
+            if hasattr(edge, 'target_node_uuid') and edge.target_node_uuid:
+                entity_uuids.add(edge.target_node_uuid)
+
+        # Query Neo4j to get entity names from UUIDs
         entities = []
-        relationships = []
-
-        for result in search_results:
-            if hasattr(result, 'fact'):
-                facts.append(result.fact)
-            if hasattr(result, 'content'):
-                facts.append(result.content)
-
-            # Extract entities and relationships
-            if hasattr(result, 'nodes'):
-                for node in result.nodes:
-                    if hasattr(node, 'name'):
-                        entities.append(node.name)
-
-            if hasattr(result, 'edges'):
-                for edge in result.edges:
-                    if hasattr(edge, 'fact'):
-                        relationships.append(edge.fact)
+        if entity_uuids:
+            with self.driver.session() as session:
+                query = """
+                MATCH (e:Entity)
+                WHERE e.uuid IN $uuids
+                RETURN DISTINCT e.name as name
+                """
+                result = session.run(query, uuids=list(entity_uuids))
+                entities = [record["name"] for record in result if record["name"]]
 
         # Build context from facts
         context = "\n\n".join(facts) if facts else "No relevant information found."
 
         # Generate answer using LLM
         generation_start = time.time()
-        prompt = f"""You are a helpful AI assistant answering questions about the CloudStore API documentation.
+        prompt = f"""You are a helpful AI assistant answering questions about rocket science and space exploration.
 
 Use the following knowledge graph facts to answer the question. These facts represent relationships and entities extracted from the documentation.
 
@@ -180,13 +188,13 @@ Answer:"""
         num_tokens = len(answer.split())
         num_facts = len(facts)
         num_entities = len(set(entities))
-        num_relationships = len(relationships)
+        num_relationships = len(search_results)  # Each edge in search_results is a relationship
 
         return {
             "answer": answer,
             "facts": facts,
             "entities": list(set(entities)),
-            "relationships": relationships,
+            "relationships": relationship_facts,
             "metrics": {
                 "query_time": total_time,
                 "retrieval_time": retrieval_time,

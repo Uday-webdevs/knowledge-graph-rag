@@ -2,7 +2,7 @@
 Knowledge Graph vs Traditional RAG Demo
 
 This script demonstrates the differences between Traditional RAG and Knowledge Graph-based RAG
-using the CloudStore API documentation as sample data.
+using rocket science documentation as sample data.
 """
 
 import os
@@ -21,14 +21,26 @@ console = Console()
 
 
 # Sample questions that highlight KG advantages
+# Original API documentation questions (commented out)
+# DEMO_QUESTIONS = [
+#     "How does the AuthenticationService relate to the UserManager?",
+#     "What services depend on the PermissionManager?",
+#     "Explain the file upload workflow and all the services involved.",
+#     "How are share links related to notifications?",
+#     "What is the relationship between QuotaManager and StorageManager?",
+#     "Which services interact with the FileManager?",
+#     "How does the search functionality work with permissions?"
+# ]
+
+# New demo questions for rocket science content
 DEMO_QUESTIONS = [
-    "How does the AuthenticationService relate to the UserManager?",
-    "What services depend on the PermissionManager?",
-    "Explain the file upload workflow and all the services involved.",
-    "How are share links related to notifications?",
-    "What is the relationship between QuotaManager and StorageManager?",
-    "Which services interact with the FileManager?",
-    "How does the search functionality work with permissions?"
+    "How does thrust relate to gravity in rocket launches?",
+    "What is the relationship between the rocket engine and the fuel system?",
+    "Explain the rocket launch process from pre-launch to payload deployment.",
+    "How are rockets different from other vehicles in terms of movement?",
+    "What is the relationship between the launch vehicle and the payload?",
+    "How does the rocket engine control the speed and direction during flight?",
+    "What challenges must be overcome for successful rocket missions?"
 ]
 
 
@@ -76,7 +88,7 @@ async def initialize_systems():
     )
 
     # Load and index documents
-    doc_path = Path("sample_data/api_documentation.txt")
+    doc_path = Path("sample_data/keith_rocket_science.pdf")
     if not doc_path.exists():
         console.print(f"[bold red]Error: Sample data not found at {doc_path}[/bold red]")
         return None, None
@@ -102,7 +114,8 @@ async def initialize_systems():
     stats = kg_system.get_graph_statistics()
     if stats['total_nodes'] > 0:
         console.print(f"[yellow]Found existing graph with {stats['total_nodes']} nodes[/yellow]")
-        rebuild = Confirm.ask("Do you want to rebuild the knowledge graph?", default=False)
+        doc_name = doc_path.name
+        rebuild = Confirm.ask(f"Do you want to rebuild the knowledge graph for {doc_name}?", default=False)
         if rebuild:
             kg_system.clear_graph()
             stats = kg_system.get_graph_statistics()
@@ -112,7 +125,7 @@ async def initialize_systems():
         console.print("[yellow]Building knowledge graph (this may take a few minutes)...[/yellow]")
         # Split documents for KG
         doc_texts = [doc.page_content for doc in documents]
-        await kg_system.add_documents_to_graph(doc_texts, source="api_documentation")
+        await kg_system.add_documents_to_graph(doc_texts, source="keith_rocket_science")
 
         stats = kg_system.get_graph_statistics()
         console.print(f"[green][OK] Knowledge Graph initialized[/green]")
@@ -189,7 +202,7 @@ def visualize_knowledge_graph(kg_system):
 async def interactive_mode(rag_system, kg_system):
     """Run interactive question-answering mode."""
     console.print("\n[bold cyan]Interactive Mode[/bold cyan]\n")
-    console.print("[yellow]Ask questions about the CloudStore API (type 'exit' to quit)[/yellow]\n")
+    console.print("[yellow]Ask questions about rocket science (type 'exit' to quit)[/yellow]\n")
 
     while True:
         question = Prompt.ask("\n[bold]Your question[/bold]")

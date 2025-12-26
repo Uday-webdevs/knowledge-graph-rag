@@ -7,6 +7,7 @@ from pathlib import Path
 
 from langchain_openai import OpenAIEmbeddings, ChatOpenAI
 from langchain_community.vectorstores import FAISS
+from langchain_community.document_loaders import PyPDFLoader
 from langchain.text_splitter import RecursiveCharacterTextSplitter
 from langchain.chains import RetrievalQA
 from langchain.docstore.document import Document
@@ -63,7 +64,7 @@ class TraditionalRAG:
 
     def load_documents(self, file_path: str) -> List[Document]:
         """
-        Load documents from file.
+        Load documents from file. Supports both text and PDF files.
 
         Args:
             file_path: Path to the document file
@@ -71,17 +72,43 @@ class TraditionalRAG:
         Returns:
             List of LangChain Documents
         """
-        with open(file_path, 'r', encoding='utf-8') as f:
-            content = f.read()
+        file_path_obj = Path(file_path)
+        
+        # Check if file is PDF
+        if file_path_obj.suffix.lower() == '.pdf':
+            # Load PDF using PyPDFLoader
+            loader = PyPDFLoader(file_path)
+            documents = loader.load()
+            
+            # Split into chunks
+            all_chunks = []
+            for doc in documents:
+                chunks = self.text_splitter.split_text(doc.page_content)
+                for i, chunk in enumerate(chunks):
+                    all_chunks.append(
+                        Document(
+                            page_content=chunk,
+                            metadata={
+                                "source": file_path,
+                                "chunk_id": len(all_chunks),
+                                "page": doc.metadata.get("page", 0)
+                            }
+                        )
+                    )
+            documents = all_chunks
+        else:
+            # Load text file
+            with open(file_path, 'r', encoding='utf-8') as f:
+                content = f.read()
 
-        # Split into chunks
-        chunks = self.text_splitter.split_text(content)
+            # Split into chunks
+            chunks = self.text_splitter.split_text(content)
 
-        # Create Document objects
-        documents = [
-            Document(page_content=chunk, metadata={"source": file_path, "chunk_id": i})
-            for i, chunk in enumerate(chunks)
-        ]
+            # Create Document objects
+            documents = [
+                Document(page_content=chunk, metadata={"source": file_path, "chunk_id": i})
+                for i, chunk in enumerate(chunks)
+            ]
 
         print(f"Loaded {len(documents)} chunks from {file_path}")
         return documents
@@ -109,7 +136,7 @@ class TraditionalRAG:
 
     def _create_qa_chain(self) -> None:
         """Create the QA chain with custom prompt."""
-        prompt_template = """You are a helpful AI assistant answering questions about the CloudStore API documentation.
+        prompt_template = """You are a helpful AI assistant answering questions about rocket science and space exploration.
 
 Use the following pieces of context to answer the question at the end. If you don't know the answer based on the context, say so - don't make up information.
 
